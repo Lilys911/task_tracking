@@ -1,0 +1,126 @@
+import json
+
+
+
+class Task:
+    def __init__(self, name, status="not done"):
+        self.name = name
+        self.status = status
+try:
+    with open('tasks.json', "r", encoding='utf-8') as file:
+          data = json.load(file)
+    tasks = [Task(t["task"], t["status"]) for t in data]
+    print(type(data))
+except FileNotFoundError:
+    tasks = []
+except json.JSONDecodeError:
+    print(f"Error: Could not decode JSON from the file")
+    tasks = []
+
+print("This is your task tracker")
+
+
+class Task:
+    def __init__(self, name, status="not done"):
+        self.name = name
+        self.status = status
+def add_task():
+    while True:
+        task = input("Add task you want to do: ")
+        tasks.append(Task(task))
+        print("Task added!")
+        answer = input("Do you want to continue to add? (yes/no): ")
+        if answer == "no":
+            break
+def update_task():
+    while True:
+        old_task = input("Write task you want to update?: ")
+        found = False
+        for task in tasks:
+            if task.name == old_task:
+                new_value = input("Write new task name:" )
+                task.name = new_value
+                print("Task updated")
+                found = True
+        if not found:
+            print("There is not such a task")
+        answer = input("Do you want to continue to update? (yes/no): ")
+        if answer == "no":
+            break
+def task_in_progress():
+    while True:
+        task_stat = input("Write task you want to mark: ")
+        for task in tasks:
+            if task.name == task_stat:
+                task.status = "in progress"
+                print("Task marked as in progress")
+        answer = input("Do you want to continue? (yes/no): ")
+        if answer == "no":
+            break
+def task_is_done():
+    while True:
+        task_stat = input("Write task you want to mark: ")
+        for task in tasks:
+            if task.name == task_stat:
+                task.status = "done"
+                print("Task marked as in done")
+        answer = input("Do you want to continue? (yes/no): ")
+        if answer == "no":
+            break
+
+
+
+def delete_task():
+    while True:
+
+        task_name = input("Write task you want to delete: ")
+        found = False
+        for task in tasks:
+            if task.name == task_name:
+                tasks.remove(task)
+                print("Task deleted!")
+                found = True
+        if not found:
+            print("This task is not in list")
+        answer = input("Do you want to continue to delete? (yes/no): ")
+        if answer == "no":
+            break
+
+
+
+def show_task_list():
+    if len(tasks) == 0:
+        print("No tasks yet")
+    else:
+        for task in tasks:
+            print(task.name, "-", task.status)
+    answer = input("Do you want to go to main menu? (yes/no)")
+    if answer == "no":
+        exit()
+while True:
+    print("1.Add task")
+    print("2.Show tasks")
+    print("3.Delete task")
+    print("4.Update task")
+    print("5.Task in progress")
+    print("6.Task done")
+    print("7.Exit")
+    choice = input("Choose: ")
+    if choice == "1":
+        add_task()
+    elif choice == "2":
+        show_task_list()
+    elif choice == "3":
+        delete_task()
+    elif choice == "4":
+        update_task()
+    elif choice == "5":
+        task_in_progress()
+    elif choice == "6":
+        task_is_done()
+    elif choice == "7":
+         with open('tasks.json', 'w', encoding='utf-8') as file:
+            json.dump([{"task": t.name, "status": t.status} for t in tasks],file)
+         break
+
+
